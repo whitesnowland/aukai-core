@@ -20,8 +20,7 @@ aukai-core/
 ├── tests/
 │   ├── verify-assistant.sh  # Suíte estática e de contrato do núcleo
 │   └── behavior/            # Suíte comportamental e avaliações teatrais (8 cenários)
-├── docs/                    # Stoat Framework, specs e tasks do núcleo
-└── template/                # Templates do Stoat Framework
+└── docs/                    # Stoat Framework v2.0.0 (guides/, templates/, specs/, plans/)
 ```
 
 ---
@@ -48,7 +47,7 @@ O repositório **[`aukai-runtime`](https://github.com/whitesnowland/aukai-runtim
 
 ## Governança e Desenvolvimento
 
-Novas features e mudanças comportamentais seguem o **Stoat Framework** documentado em [`docs/framework.md`](docs/framework.md) e [`docs/workflow.md`](docs/workflow.md):
+Novas features e mudanças comportamentais seguem o **Stoat Framework `v2.0.0`** documentado em [`docs/guides/framework.md`](docs/guides/framework.md) e [`docs/guides/workflow.md`](docs/guides/workflow.md):
 - **Especificações:** [`docs/specs/`](docs/specs/)
-- **Quebras técnicas:** [`docs/tasks/`](docs/tasks/)
+- **Planos de implementação:** [`docs/plans/`](docs/plans/)
 - **Versionamento e commits:** [`docs/versioning.md`](docs/versioning.md)

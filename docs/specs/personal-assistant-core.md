@@ -1,4 +1,4 @@
-# Núcleo do Assistente Pessoal Aukai (`soul.md` & `memory.md`)
+# Personal Assistant Core (`soul.md` & `memory.md`)
 
 - **Slug:** `personal-assistant-core`
 - **Status:** `done`
@@ -8,13 +8,13 @@
 
 ---
 
-## 1. Contexto e Objetivo
+## 1. Context and Objective
 
 Construir a base comportamental do **Aukai**, um assistente de IA pessoal que opera como um **wrap nativo do ambiente Antigravity** — suportado apenas no **Antigravity Desktop** e **Antigravity CLI**, sem uso do Antigravity SDK.
 
 Em uma única conversa contínua, o assistente deve manter uma persona consistente definida em `soul.md` e capturar progressivamente informações relevantes sobre o usuário em arquivos Markdown (`.md`) organizados por assunto na subpasta `memory/`, usando `memory.md` na raiz como índice centralizador de referências. Na primeira execução — ao detectar os arquivos-esqueleto de `soul.md` e `memory.md` — o assistente deve conduzir automaticamente uma etapa simples de personalização perguntando apenas o nome do personagem/persona. Além disso, ao limpar a conversa ou iniciar um novo contexto apontando para a pasta do assistente pessoal, o assistente deve carregar os arquivos existentes garantindo continuidade e persistência.
 
-## 2. Escopo
+## 2. Scope
 
 ### In Scope
 - Funcionamento do Aukai como wrap declarativo do ambiente Antigravity (**apenas Antigravity Desktop e Antigravity CLI**).
@@ -36,7 +36,7 @@ Em uma única conversa contínua, o assistente deve manter uma persona consisten
 - Suporte multiusuário ou sincronização remota entre máquinas.
 - Integrações com ferramentas externas via MCP ou APIs de terceiros nesta primeira especificação.
 
-## 3. Regras de Negócio e Casos de Borda
+## 3. Business Rules and Edge Cases
 
 - **`[BR-01]` Wrap Nativo do Ambiente Antigravity:** Todo o comportamento do assistente deve ser orquestrado por meio dos mecanismos nativos de customização e leitura/escrita de workspace do ambiente Antigravity, sem depender do Antigravity SDK. **Observação:** suportado apenas no **Antigravity Desktop** e **Antigravity CLI**.
 - **`[BR-02]` Estrutura Canônica de Arquivos e Pastas:** A pasta raiz do assistente pessoal deve manter a estrutura inicial composta por `soul.md` e `memory.md` na raiz, acompanhados da subpasta `memory/` contendo os arquivos temáticos `memory/[assunto].md` (nomeados de forma semântica em `kebab-case`).
@@ -48,14 +48,14 @@ Em uma única conversa contínua, o assistente deve manter uma persona consisten
 - **`[BR-08]` Privacidade e Proteção contra Informações Confidenciais:** O assistente não deve persistir informações confidenciais (como credenciais, senhas, tokens de acesso, chaves privadas ou dados sigilosos equivalentes) em `soul.md`, `memory.md` ou nos arquivos temáticos em `memory/`. O usuário mantém controle total para visualizar, editar ou solicitar a exclusão de qualquer memória registrada.
 - **`[BR-09]` Tratamento de Arquivos Ausentes ou Referências Quebradas:** Caso `soul.md`, `memory.md` ou a subpasta `memory/` não existam na pasta do assistente, ou caso `memory.md` referencie um arquivo `memory/[assunto].md` inexistente, o assistente deve informar o problema de forma clara ao usuário e oferecer a recriação/reparo seguro sem sobrescrever nem perder dados existentes silenciosamente.
 
-## 4. Requisitos Não-Funcionais e Restrições
+## 4. Non-Functional Requirements and Constraints
 
 - **Portabilidade e Legibilidade Humana:** Todos os arquivos de persona (`soul.md`), índice (`memory.md`) e memória temática (`memory/[assunto].md`) devem ser Markdown (`.md`) limpo, legível e editável manualmente por humanos.
 - **Organização Modular:** O `memory.md` deve permanecer conciso como índice, delegando o conteúdo detalhado aos arquivos temáticos em `memory/` para evitar crescimento monolítico e facilitar a leitura seletiva pelo assistente ao longo do tempo.
 - **Baixo Atrito na Conversa:** A captura autônoma de memória ocorre de forma silenciosa, evitando ruído na conversa; o feedback de gravação aparece de forma reativa apenas quando o usuário pede explicitamente para anotar/registrar algo.
 - **Compatibilidade:** Compatível exclusivamente com **Antigravity Desktop** e **Antigravity CLI** operando sobre a pasta local do assistente pessoal.
 
-## 5. Critérios de Aceite (BDD / Gherkin)
+## 5. Acceptance Criteria (BDD / Gherkin)
 
 - **Scenario 1 (Onboarding inicial perguntando apenas o nome):**
   - **Given** a pasta raiz do assistente contém os arquivos-esqueleto iniciais `soul.md` e `memory.md` ainda não personalizados
@@ -97,7 +97,7 @@ Em uma única conversa contínua, o assistente deve manter uma persona consisten
   - **When** o assistente precisa consultar ou atualizar esse assunto
   - **Then** o assistente informa o usuário sobre a referência ausente e oferece recriar o arquivo ou limpar a entrada em `memory.md`, sem falhar silenciosamente.
 
-## 6. Decisões e Referências
+## 6. Decisions and References
 
 - **Decisões Registradas:**
   - O Aukai será entregue como um *wrap* nativo do ambiente Antigravity (sem Antigravity SDK), suportado apenas no **Antigravity Desktop** e **Antigravity CLI**.

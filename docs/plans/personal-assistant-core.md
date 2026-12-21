@@ -1,4 +1,4 @@
-# Task Breakdown: Núcleo do Assistente Pessoal Aukai (`soul.md` & `memory.md`)
+# Implementation Plan: Personal Assistant Core (`soul.md` & `memory.md`)
 
 - **Slug:** `personal-assistant-core`
 - **Spec:** `docs/specs/personal-assistant-core.md`
@@ -8,11 +8,11 @@
 
 ---
 
-## 1. Visão Geral de Engenharia
+## 1. Engineering Overview
 
 O **Aukai** será implementado como um **wrap declarativo nativo** sobre o sistema de regras de workspace do **Antigravity Desktop** e **Antigravity CLI** (sem uso do Antigravity SDK, sem servidor externo e sem banco de dados).
 
-### Arquitetura e Decisões Técnicas
+### Architecture and Technical Decisions
 - **Isolamento entre repositório do projeto e pasta do assistente:** O template distribuível do assistente reside em `assistant/` no repositório, evitando que a regra sempre ativa (`AGENTS.md`) do assistente interfira no desenvolvimento do próprio projeto Aukai.
 - **Estrutura canônica do assistente (`assistant/` e qualquer `<pasta-do-assistente>/` inicializada):**
   ```text
@@ -29,21 +29,18 @@ O **Aukai** será implementado como um **wrap declarativo nativo** sobre o siste
 
 ## 2. Layer Stack
 
-```mermaid
-block-beta
-columns 1
-
-docs["Docs — TASK-05: README de uso e CHANGELOG (Depends on: TASK-04)"]
-tests2["Tests — TASK-06: Suíte comportamental simulada via agy CLI (Depends on: TASK-04)"]
-tests["Tests — TASK-04: Suíte automatizada de contrato e estrutura (Depends on: TASK-03)"]
-service["Service — TASK-03: Wrap comportamental em AGENTS.md (Depends on: TASK-02)"]
-model["Model — TASK-02: Esqueletos canônicos soul.md e memory.md (Depends on: TASK-01)"]
-infra["Infra — TASK-01: Estrutura base assistant/ e script init-assistant.sh (Depends on: None)"]
-```
+| Layer | Tasks | Responsibility | Depends On |
+| :--- | :--- | :--- | :--- |
+| `Docs` | `TASK-05` | README de uso e CHANGELOG | `TASK-04` |
+| `Tests` | `TASK-06` | Suíte comportamental simulada via `agy` CLI | `TASK-04` |
+| `Tests` | `TASK-04` | Suíte automatizada de contrato e estrutura | `TASK-03` |
+| `Service` | `TASK-03` | Wrap comportamental em `AGENTS.md` | `TASK-02` |
+| `Model` | `TASK-02` | Esqueletos canônicos `soul.md` e `memory.md` | `TASK-01` |
+| `Infra` | `TASK-01` | Estrutura base `assistant/` e script `init-assistant.sh` | `None` |
 
 ## 3. Implementation Flow
 
-Ordem de execução derivada das declarações de `Depends On` das subtasks:
+Ordem de execução derivada das declarações de `Depends On` das tasks:
 
 ```mermaid
 flowchart LR
@@ -54,11 +51,11 @@ flowchart LR
     T4 --> T6["TASK-06 (Tests)"]
 ```
 
-## 4. Subtasks
+## 4. Tasks
 
-### TASK-01 — Estrutura base `assistant/` e script de inicialização não-destrutivo
+### TASK-01 — Base `assistant/` Structure and Non-Destructive Init Script
 
-- **Subtask ID:** `TASK-01`
+- **Task ID:** `TASK-01`
 - **Layer:** `Infra`
 - **Status:** `verified`
 - **Depends On:** `None`
@@ -83,9 +80,9 @@ flowchart LR
 
 ---
 
-### TASK-02 — Esqueletos canônicos de `soul.md` e `memory.md`
+### TASK-02 — Canonical `soul.md` and `memory.md` Skeletons
 
-- **Subtask ID:** `TASK-02`
+- **Task ID:** `TASK-02`
 - **Layer:** `Model`
 - **Status:** `verified`
 - **Depends On:** `TASK-01`
@@ -109,9 +106,9 @@ flowchart LR
 
 ---
 
-### TASK-03 — Wrap comportamental nativo do Antigravity (`assistant/AGENTS.md`)
+### TASK-03 — Native Antigravity Behavioral Wrap (`assistant/AGENTS.md`)
 
-- **Subtask ID:** `TASK-03`
+- **Task ID:** `TASK-03`
 - **Layer:** `Service`
 - **Status:** `verified`
 - **Depends On:** `TASK-02`
@@ -139,9 +136,9 @@ flowchart LR
 
 ---
 
-### TASK-04 — Suíte de verificação automatizada e roteiro BDD
+### TASK-04 — Automated Verification Suite and BDD Script
 
-- **Subtask ID:** `TASK-04`
+- **Task ID:** `TASK-04`
 - **Layer:** `Tests`
 - **Status:** `verified`
 - **Depends On:** `TASK-03`
@@ -165,9 +162,9 @@ flowchart LR
 
 ---
 
-### TASK-05 — Documentação de uso no `README.md` e `CHANGELOG.md`
+### TASK-05 — Usage Documentation in `README.md` and `CHANGELOG.md`
 
-- **Subtask ID:** `TASK-05`
+- **Task ID:** `TASK-05`
 - **Layer:** `Docs`
 - **Status:** `verified`
 - **Depends On:** `TASK-04`
@@ -186,9 +183,9 @@ flowchart LR
 
 ---
 
-### TASK-06 — Suíte de testes comportamentais em ambiente simulado (`tests/behavior/`)
+### TASK-06 — Simulated Behavioral Test Suite (`tests/behavior/`)
 
-- **Subtask ID:** `TASK-06`
+- **Task ID:** `TASK-06`
 - **Layer:** `Tests`
 - **Status:** `verified`
 - **Depends On:** `TASK-04`
@@ -210,21 +207,23 @@ flowchart LR
 
 ---
 
-## 5. Plano de Verificação
+## 5. Verification Plan
 
-### Verificação Automatizada (Estrutura, Contrato e Persistência)
+- **Prerequisites / Environment:** Antigravity CLI (`agy`) instalado e autenticado no `PATH` para a suíte comportamental (`tests/behavior/run-all.sh`).
+
+### Automated Verification (Structure, Contract, and Persistence)
 
 ```bash
 ./tests/verify-assistant.sh
 ```
 
-### Verificação Comportamental em Ambiente Simulado (Antigravity CLI)
+### Simulated Behavioral Verification (Antigravity CLI)
 
 ```bash
 ./tests/behavior/run-all.sh
 ```
 
-### Verificação Manual BDD (Antigravity Desktop e Antigravity CLI)
+### Manual BDD Verification (Antigravity Desktop and Antigravity CLI)
 
 1. Inicializar uma pasta de teste: `./scripts/init-assistant.sh /tmp/aukai-demo`.
 2. Abrir `/tmp/aukai-demo` no **Antigravity Desktop** ou via **Antigravity CLI** (`agy`) e validar:
@@ -239,7 +238,7 @@ flowchart LR
 
 ## 6. Verification
 
-> Auditoria independente inspecionando código, camadas, testes e cenários BDD. Subtasks mudam para `verified` na aprovação; a spec transiciona para `done` na aprovação (ou `rejected` na falha).
+> Auditoria independente inspecionando código, camadas, testes e cenários BDD. Tasks mudam para `verified` na aprovação; a spec transiciona para `done` na aprovação (ou `rejected` na falha).
 
 - [x] Todos os cenários BDD em `docs/specs/personal-assistant-core.md` passaram.
 - [x] Nenhum comportamento não intencional ou violação da spec foi introduzido.
