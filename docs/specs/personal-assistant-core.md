@@ -105,4 +105,4 @@ Em uma única conversa contínua, o assistente deve manter uma persona consisten
   - Onboarding mínimo: perguntar apenas o nome do personagem/persona ao detectar os arquivos-esqueleto.
   - Política de feedback da memória: salvamento autônomo e silencioso para informações relevantes (excluindo confidenciais), com confirmação explícita de forma reativa quando o usuário pedir para anotar algo.
   - Persistência validada pela retomada de contexto: ao limpar a conversa ou iniciar uma nova conversa indicando a pasta do assistente, os arquivos existentes são recarregados.
-- **Referência de Processo:** [`docs/framework.md`](../framework.md) · [`docs/rules.md`](../rules.md).
+- **Referência de Processo:** [`docs/guides/framework.md`](../guides/framework.md) · [`docs/rules.md`](../rules.md).
